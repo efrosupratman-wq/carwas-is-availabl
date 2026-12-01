@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Wash Profesional</title>
+  <style>
+    :root {
+      --primary: #2e5a36;
+      --primary-light: #eef4ef;
+      --dark: #1e242b;
+      --text: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ================= TAMPILAN PUBLIK ================= */
+    #public-view { display: block; }
+
+    .navbar {
+      background: var(--white);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .brand-logo { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-weight: 500; font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .hero {
+      position: relative;
+      min-height: 440px;
+      background-color: #1e293b;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 50px 6%;
+      color: var(--white);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.4) 100%);
+    }
+    .hero-content { position: relative; max-width: 600px; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 12px; font-weight: 800; }
+    .hero p { font-size: 1rem; opacity: 0.92; margin-bottom: 22px; }
+
+    .quick-bar {
+      max-width: 960px;
+      margin: -32px auto 40px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 18px 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      position: relative;
+      z-index: 10;
+    }
+    .quick-item strong { display: block; color: var(--primary); font-size: 1rem; }
+    .quick-item span { font-size: 0.85rem; color: var(--muted); }
+
+    .section { padding: 40px 6%; max-width: 1150px; margin: 0 auto; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 18px;
+      background: #e2e8f0;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    }
+    .about-text h2 { font-size: 1.8rem; color: var(--dark); margin-bottom: 10px; }
+    .vm-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+    .vm-box h4 { color: var(--primary); margin-bottom: 4px; }
+
+    .services-bg { background: var(--primary-light); padding: 50px 6%; }
+    .section-header { text-align: center; max-width: 600px; margin: 0 auto 34px; }
+    .section-header h2 { font-size: 1.85rem; color: var(--dark); margin-bottom: 6px; }
+    .cards-grid {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card img { width: 100%; height: 200px; object-fit: cover; background: #e2e8f0; }
+    .service-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .service-tag {
+      align-self: flex-start;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 8px;
+    }
+    .service-body h3 { font-size: 1.2rem; color: var(--dark); margin-bottom: 6px; }
+    .service-price { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+    .service-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; flex: 1; }
+
+    footer {
+      background: var(--dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 6%;
+      font-size: 0.88rem;
+    }
+
+    /* ================= TAMPILAN ADMIN ================= */
+    #admin-view { display: none; min-height: 100vh; background: #f1f5f9; }
+    .login-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { background: var(--white); padding: 30px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .login-card h2 { margin-bottom: 6px; color: var(--dark); }
+    .login-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 18px; }
+
+    .admin-layout { display: none; min-height: 100vh; }
+    .sidebar { width: 240px; background: #0f2942; color: var(--white); padding: 22px 14px; flex-shrink: 0; }
+    .sidebar h3 { font-size: 1.1rem; padding: 0 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 14px; }
+    .side-btn {
+      display: block; width: 100%; text-align: left; background: transparent;
+      border: none; color: #cbd5e1; padding: 11px 14px; border-radius: 8px;
+      cursor: pointer; font-size: 0.92rem; margin-bottom: 6px;
+    }
+    .side-btn.active, .side-btn:hover { background: rgba(255,255,255,0.12); color: var(--white); font-weight: 600; }
+
+    .admin-main { flex: 1; padding: 22px; overflow-x: auto; }
+    .admin-topbar {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      background: var(--white); padding: 16px 20px; border-radius: 12px; margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat-box { padding: 16px; border-radius: 12px; color: var(--white); font-weight: 600; font-size: 0.9rem; }
+    .stat-box span { display: block; font-size: 1.4rem; font-weight: 800; margin-top: 4px; }
+    .bg-red { background: #ef4444; }
+    .bg-green { background: #10b981; }
+    .bg-blue { background: #0ea5e9; }
+    .bg-amber { background: #f59e0b; }
+
+    .panel-card { background: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); margin-bottom: 20px; }
+    .panel-card h3 { margin-bottom: 14px; color: var(--dark); border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; color: var(--dark); }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .upload-box {
+      display: flex; align-items: center; gap: 12px; margin-top: 8px;
+      background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px dashed #cbd5e1;
+    }
+    .preview-thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; background: #e2e8f0; }
+
+    .service-edit-item { border: 1px solid #e2e8f0; padding: 16px; border-radius: 10px; margin-bottom: 14px; background: #f8fafc; }
+    .btn-danger { background: #ef4444; color: white; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+    .btn-add { background: #0ea5e9; color: white; border: none; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 16px; }
+
+    @media (max-width: 768px) {
+      .about-grid, .form-row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.8rem; }
+      .admin-layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .nav-links { gap: 10px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN PUBLIK ==================== -->
+  <div id="public-view">
+    <nav class="navbar">
+      <div class="brand-logo" id="pub-brand">Car Wash</div>
+      <div class="nav-links">
+        <a href="#profil">Profil</a>
+        <a href="#layanan">Harga</a>
+        <a id="pub-nav-wa" href="#" target="_blank" class="btn-primary">Booking WA</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="pub-hero">
+      <div class="hero-content">
+        <span class="hero-badge">Layanan Cuci Mobil Profesional</span>
+        <h1 id="pub-tagline">Mobil Bersih Maksimal, Kilau Seperti Baru</h1>
+        <p id="pub-subtagline">Perawatan cuci mobil menyeluruh dengan sabun pH-netral dan hasil maksimal.</p>
+        <a href="#layanan" class="btn-primary">Lihat Paket & Harga</a>
+      </div>
+    </header>
+
+    <div class="quick-bar">
+      <div class="quick-item">
+        <strong>Mulai Rp 45.000</strong>
+        <span>Cuci Bodi & Kolong Bersih</span>
+      </div>
+      <div class="quick-item">
+        <strong>Paket Lengkap Rp 90.000</strong>
+        <span>Termasuk Vakum Interior</span>
+      </div>
+      <div class="quick-item">
+        <strong>Peralatan Modern</strong>
+        <span>Aman untuk Cat & Kaca Mobil</span>
+      </div>
+    </div>
+
+    <section class="section" id="profil">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img id="pub-about-img" src="" alt="Profil Car Wash" />
+        </div>
+        <div class="about-text">
+          <h2 id="pub-about-title">Tentang Kami</h2>
+          <p id="pub-about-desc"></p>
+          <div class="vm-box">
+            <h4>Visi Kami</h4>
+            <p id="pub-visi"></p>
+          </div>
+          <div class="vm-box">
+            <h4>Misi Kami</h4>
+            <p id="pub-misi"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-bg" id="layanan">
+      <div class="section-header">
+        <h2>Daftar Paket & Harga Layanan</h2>
+        <p>Pilih perawatan terbaik sesuai kebutuhan kendaraan Anda</p>
+      </div>
+      <div class="cards-grid" id="pub-services-list"></div>
+    </section>
+
+    <footer>
+      <p>&copy; <span id="year"></span> <span id="pub-footer-brand">Car Wash</span>. Semua Hak Dilindungi.</p>
+    </footer>
+  </div>
+
+  <!-- ==================== HALAMAN ADMIN (#admin) ==================== -->
+  <div id="admin-view">
+    <div class="login-wrapper" id="login-screen">
+      <div class="login-card">
+        <h2>Admin Panel Control</h2>
+        <p>Masukkan detail repository & GitHub Token untuk mengupload foto dan mengubah isi website.</p>
+        <div class="form-group">
+          <label>Username GitHub</label>
+          <input type="text" id="gh-user" placeholder="contoh: ovaroldus" />
+        </div>
+        <div class="form-group">
+          <label>Nama Repository</label>
+          <input type="text" id="gh-repo" placeholder="contoh: carwash" />
+        </div>
+        <div class="form-group">
+          <label>GitHub Personal Access Token (PAT)</label>
+          <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx" />
+        </div>
+        <button class="btn-primary" style="width:100%" onclick="loginAdmin()">Masuk Dashboard</button>
+        <p style="margin-top:14px; text-align:center;">
+          <a href="#" style="color:var(--primary); font-weight:600;">&larr; Kembali ke Website Utama</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="admin-layout" id="dashboard-screen">
+      <aside class="sidebar">
+        <h3>Panel Kontrol Bos</h3>
+        <button class="side-btn active" onclick="showTab('tab-profil', this)">Profil, Tema & Foto</button>
+        <button class="side-btn" onclick="showTab('tab-layanan', this)">Paket, Harga & Foto Mobil</button>
+        <button class="side-btn" onclick="window.location.hash = ''">Lihat Website Utama</button>
+        <button class="side-btn" style="color:#fca5a5; margin-top:20px;" onclick="logoutAdmin()">Keluar / Reset Token</button>
+      </aside>
+
+      <main class="admin-main">
+        <div class="admin-topbar">
+          <div>
+            <strong>Dashboard Pengelola Website</strong>
+            <div style="font-size:0.82rem; color:var(--muted);">Upload foto, ubah harga, kata-kata, & tema warna</div>
+          </div>
+          <button class="btn-primary" id="btn-save" onclick="saveToGitHub()">Simpan ke Website</button>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-box bg-green">Total Paket<span id="stat-count">0</span></div>
+          <div class="stat-box bg-blue">Harga Terendah<span id="stat-min">Rp 0</span></div>
+          <div class="stat-box bg-amber">Harga Tertinggi<span id="stat-max">Rp 0</span></div>
+          <div class="stat-box bg-red">Antrean Foto<span id="stat-uploads">0</span></div>
+        </div>
+
+        <div id="tab-profil" class="panel-card">
+          <h3>Pengaturan Tampilan Utama, Foto & Visi Misi</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama Tempat Car Wash</label>
+              <input type="text" id="in-brand" />
+            </div>
+            <div class="form-group">
+              <label>Warna Tema Website (Ganti Jika Bosan)</label>
+              <input type="color" id="in-theme" style="height:42px; padding:4px;" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nomor WhatsApp Booking (Awalan 62)</label>
+            <input type="text" id="in-wa" />
+          </div>
+
+          <!-- Upload Foto Banner -->
+          <div class="form-group">
+            <label>Foto Banner Utama (Hero)</label>
+            <input type="text" id="in-hero-img" placeholder="Otomatis terisi saat upload foto atau isi link URL" />
+            <div class="upload-box">
+              <img id="prev-hero" class="preview-thumb" src="" alt="Preview Hero" />
+              <input type="file" accept="image/*" onchange="handleImageUpload(this, 'hero')" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Judul Besar Banner</label>
+            <input type="text" id="in-tagline" />
+          </div>
+          <div class="form-group">
+            <label>Sub-Judul Banner</label>
+            <textarea rows="2" id="in-subtagline"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Judul Bagian Profil</label>
+            <input type="text" id="in-about-title" />
+          </div>
+
+          <!-- Upload Foto Profil -->
+          <div class="form-group">
+            <label>Foto Bagian Profil / Tentang Kami</label>
+            <input type="text" id="in-about-img" placeholder="Otomatis terisi saat upload foto atau isi link URL" />
+            <div class="upload-box">
+              <img id="prev-about" class="preview-thumb" src="" alt="Preview Profil" />
+              <input type="file" accept="image/*" onchange="handleImageUpload(this, 'about')" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Deskripsi Profil Usaha</label>
+            <textarea rows="3" id="in-about-desc"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Visi</label>
+              <textarea rows="3" id="in-visi"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Misi</label>
+              <textarea rows="3" id="in-misi"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-layanan" class="panel-card" style="display:none;">
+          <h3>Daftar Paket Layanan, Harga & Foto Mobil</h3>
+          <button class="btn-add" onclick="addServiceItem()">+ Tambah Paket Baru</button>
+          <div id="admin-services-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const defaultData = {
+      brand: "KilauPro Car Wash",
+      tagline: "Mobil Bersih Maksimal, Kilau Seperti Baru",
+      subTagline: "Perawatan cuci mobil menyeluruh dengan sabun pH-netral, peralatan modern, dan tenaga profesional.",
+      heroImage: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=1200&q=80",
+      aboutImage: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80",
+      aboutTitle: "Tentang KilauPro Car Wash",
+      aboutDesc: "Kami hadir memberikan standar kebersihan tertinggi untuk kendaraan Anda. Mulai dari pembersihan kolong bebas lumpur hingga vakum kabin steril, mobil Anda ditangani dengan teliti dan cepat.",
+      visi: "Menjadi pusat perawatan dan cuci mobil terpercaya yang mengutamakan kualitas hasil, kecepatan layanan, dan kepuasan pelanggan.",
+      misi: "Menggunakan bahan pembersih aman bagi cat mobil, memberikan harga transparan tanpa biaya tersembunyi, serta menjaga standar kebersihan luar dan dalam kendaraan.",
+      whatsapp: "6281234567890",
+      themeColor: "#2e5a36",
+      services: [
+        {
+          id: 1,
+          name: "Cuci Bodi & Kolong",
+          price: 45000,
+          badge: "Hemat & Bersih",
+          desc: "Pencucian menyeluruh bodi luar dengan snow wash serta penyemprotan tekanan tinggi pada kolong mobil untuk merontokkan lumpur dan kotoran.",
+          image: "https://images.unsplash.com/photo-1552930294-6b595f4c2974?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: 2,
+          name: "Cuci Bodi, Kolong + Vakum",
+          price: 90000,
+          badge: "Paket Komplit",
+          desc: "Paket lengkap cuci bodi & kolong ditambah pembersihan mendalam interior kabin, karpet, dan jok menggunakan vakum bertenaga tinggi.",
+          image: "https://images.unsplash.com/photo-1605152276897-4f618f831968?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    };
+
+    let siteData = JSON.parse(JSON.stringify(defaultData));
+    let pendingUploads = []; // Menyimpan file gambar yang siap diupload ke GitHub
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function handleRoute() {
+      const isAdmin = window.location.hash === "#admin";
+      document.getElementById("public-view").style.display = isAdmin ? "none" : "block";
+      document.getElementById("admin-view").style.display = isAdmin ? "block" : "none";
+      if (isAdmin) checkAdminSession();
+    }
+    window.addEventListener("hashchange", handleRoute);
+
+    async function loadSiteData() {
+      try {
+        const res = await fetch("data.json?t=" + new Date().getTime());
+        if (res.ok) {
+          siteData = await res.json();
+        }
+      } catch (e) {
+        // Jika di localhost belum ada data.json, tetap pakai defaultData
+      }
+      renderPublicSite();
+      if (window.location.hash === "#admin") populateAdminForm();
+    }
+
+    function renderPublicSite() {
+      document.documentElement.style.setProperty("--primary", siteData.themeColor || "#2e5a36");
+      document.title = siteData.brand;
+      document.getElementById("pub-brand").textContent = siteData.brand;
+      document.getElementById("pub-footer-brand").textContent = siteData.brand;
+      document.getElementById("pub-tagline").textContent = siteData.tagline;
+  
